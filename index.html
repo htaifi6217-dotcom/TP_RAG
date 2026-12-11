@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Avenue du RAG — EST Safi</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ===== Écran de sélection de l'étudiant ===== -->
+<section id="screen-select">
+  <div class="select-wrap">
+    <header>
+      <h1>🏙️ Avenue du RAG <span>— Chari3</span></h1>
+      <p>EST Safi · Génie Informatique · Option IA — Choisis ton nom pour entrer dans le monde virtuel</p>
+    </header>
+    <div class="select-body">
+      <div class="select-list">
+        <input id="search" type="search" placeholder="🔍 Chercher ton nom…" autocomplete="off">
+        <div id="student-grid"></div>
+      </div>
+      <aside class="select-card">
+        <canvas id="preview" width="520" height="520"></canvas>
+        <div id="card-info">
+          <p class="muted">← Sélectionne ton nom dans la liste</p>
+        </div>
+        <button id="btn-start" class="btn primary" disabled>Entrer dans la rue ▶</button>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Jeu 3D ===== -->
+<canvas id="game"></canvas>
+
+<div id="hud" class="hidden">
+  <div class="hud-left">
+    <div id="hud-name"></div>
+    <div id="hud-title"></div>
+  </div>
+  <div class="hud-center">
+    <div class="bar"><div id="hud-bar"></div></div>
+    <div id="hud-progress"></div>
+  </div>
+  <div class="hud-right">
+    <button id="btn-help" class="btn small">?</button>
+    <button id="btn-switch" class="btn small">Changer d'étudiant</button>
+  </div>
+</div>
+
+<div id="prompt" class="hidden"></div>
+<div id="toast" class="hidden"></div>
+
+<div id="touch" class="hidden">
+  <div class="dpad">
+    <button data-dx="0" data-dz="-1" class="up">▲</button>
+    <button data-dx="-1" data-dz="0" class="left">◀</button>
+    <button data-dx="1" data-dz="0" class="right">▶</button>
+    <button data-dx="0" data-dz="1" class="down">▼</button>
+  </div>
+  <button id="touch-e" class="btn primary">E</button>
+</div>
+
+<!-- ===== Modale (QCM / TP / aide) ===== -->
+<div id="modal" class="hidden">
+  <div id="modal-box">
+    <button id="modal-close" class="btn small">✕ Fermer</button>
+    <div id="modal-content"></div>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="students.js"></script>
+<script src="chapters.js"></script>
+<script src="world3d.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
